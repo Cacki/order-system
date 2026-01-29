@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: order-system
+  profiles:
+    active: dev
+
+server:
+  port: 8080
