@@ -22,7 +22,7 @@ public class UserControllerTest {
 
     @Test
     void shouldCreateUser() throws Exception {
-        mockMvc.perform(post("/users")
+        mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                     {
@@ -36,7 +36,7 @@ public class UserControllerTest {
 
     @Test
     void shouldReturn400WhenEmailIsInvalid() throws Exception {
-        mockMvc.perform(post("/users")
+        mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                     {
@@ -49,7 +49,7 @@ public class UserControllerTest {
 
     @Test
     void shouldUpdateUserEmail() throws Exception {
-        String response = mockMvc.perform(post("/users")
+        String response = mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                     {
@@ -63,7 +63,7 @@ public class UserControllerTest {
 
         Integer userId = JsonPath.read(response, "$.id");
 
-        mockMvc.perform(put("/users/{id}", userId)
+        mockMvc.perform(put("/api/users/{id}", userId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                     {
@@ -77,7 +77,7 @@ public class UserControllerTest {
     @Test
     void shouldReturn404WhenUserNotFound() throws Exception {
 
-        mockMvc.perform(get("/users/{id}", 999L))
+        mockMvc.perform(get("/api/users/{id}", 999L))
                 .andExpect(status().isNotFound());
     }
 }

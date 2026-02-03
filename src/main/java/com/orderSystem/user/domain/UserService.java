@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class UserService {
@@ -30,12 +29,8 @@ public class UserService {
     }
 
     public User getUserByID(Long id) {
-        Optional<User> userById = userRepository.findById(id);
-        if (userById.isEmpty()) {
-            throw new UserNotFoundException(id);
-        }
-
-        return userById.get();
+        return userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(id));
     }
 
     public List<User> getAllUsers() {
