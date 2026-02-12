@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -31,7 +30,6 @@ public class OrderService {
         order.setUser(user);
         order.setTotalPrice(dto.getTotalPrice());
         order.setStatus(OrderStatus.NEW);
-        order.setCreatedAt(LocalDateTime.now());
 
         return mapper.toDto(orderRepository.save(order));
     }
@@ -41,10 +39,7 @@ public class OrderService {
     }
 
     public List<OrderResponseDto> getUserOrders(Long userId) {
-        List<Order> orders = orderRepository.findByUserId(userId)
-                .stream()
-                .sorted(Comparator.comparing(Order::getCreatedAt).reversed())
-                .toList();
+        List<Order> orders = orderRepository.findByUserIdOrderByCreatedAtDesc(userId);
 
         return mapper.toDto(orders);
 
@@ -58,14 +53,14 @@ public class OrderService {
         return mapper.toDto(order);
     }
 
-    public OrderResponseDto deleteOrder(Long id) {
+    public void deleteOrder(Long id) {
         Order order = fetchOrderById(id);
-        if (order.getStatus().equals(OrderStatus.NEW)) {
-            orderRepository.deleteById(id);
-        } else {
+
+        if (!order.getStatus().equals(OrderStatus.NEW)) {
             throw new WrongStatusException(id, order.getStatus());
         }
-        return mapper.toDto(order);
+
+        orderRepository.delete(order);
     }
 
     //helper methods

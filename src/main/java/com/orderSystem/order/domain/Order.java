@@ -1,9 +1,11 @@
 package com.orderSystem.order.domain;
 
+import com.orderSystem.common.exception.WrongStatusException;
 import com.orderSystem.user.domain.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -27,14 +29,12 @@ public class Order {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
     public void changeStatus(OrderStatus newStatus) {
         if (!isValidTransition(this.status, newStatus)) {
-            //@TODO handle global exception
-            throw new IllegalStateException(
-                    "Cannot change status from " + status + " to " + newStatus
-            );
+            throw new WrongStatusException(status, newStatus);
         }
         this.status = newStatus;
     }

@@ -43,8 +43,8 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<OrderResponseDto> deleteOrder(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.NO_CONTENT)
-                .body(orderService.deleteOrder(id));
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteOrder(@PathVariable Long id) {
+        orderService.deleteOrder(id);
     }
 }
